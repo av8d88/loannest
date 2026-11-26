@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virginia Mortgage Calculator 2026 — Monthly Payment with Taxes</title>
+<meta name="description" content="Free Virginia mortgage calculator with 0.87%% average property tax, insurance and PMI. See your real monthly payment, total interest and amortization schedule.">
+<link rel="canonical" href="https://loannest.pages.dev/virginia-mortgage-calculator">
+<meta property="og:title" content="Virginia Mortgage Calculator 2026 — Monthly Payment with Taxes">
+<meta property="og:description" content="Free Virginia mortgage calculator with 0.87%% average property tax, insurance and PMI. See your real monthly payment, total interest and amortization schedule.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="logo" href="./">Loan<span>Nest</span></a>
+<nav>
+<a href="mortgage-calculator">Mortgage</a>
+<a href="auto-loan-calculator">Auto</a>
+<a href="credit-card-payoff-calculator">Credit Card</a>
+<a href="compound-interest-calculator">Compound Interest</a>
+</nav></div></header>
+<main class="wrap">
+
+<div class="hero">
+<h1>Virginia Mortgage Calculator 2026</h1>
+<p>Your real monthly payment in Virginia: principal &amp; interest + 0.87%% average property tax + homeowners insurance + PMI.</p>
+</div>
+
+<div class="card">
+<div class="row">
+<div><label for="price">Home price ($)</label><input id="price" type="number" value="400000" min="0" step="5000"></div>
+<div><label for="down">Down payment (%)</label><input id="down" type="number" value="20" min="0" max="90" step="1"></div>
+</div>
+<div class="row">
+<div><label for="rate">Interest rate (%)</label><input id="rate" type="number" value="6.5" min="0" max="20" step="0.05"></div>
+<div><label for="years">Loan term (years)</label><select id="years">
+<option value="30">30-year fixed</option><option value="15">15-year fixed</option><option value="20">20-year fixed</option></select></div>
+</div>
+<div class="row">
+<div><label for="ptax">Property tax rate (% — VA avg 0.87%%)</label><input id="ptax" type="number" value="0.87" min="0" max="5" step="0.01"></div>
+<div><label for="ins">Home insurance ($/year)</label><input id="ins" type="number" value="1800" min="0" step="50"></div>
+</div>
+<button class="btn" id="calc-btn">Calculate Payment</button>
+
+<div class="results" id="results">
+<p style="margin-top:8px">Estimated total monthly payment</p>
+<div class="big" id="r-total"></div>
+<table>
+<tr><th>Monthly breakdown</th><th class="num">Amount</th></tr>
+<tr><td>Principal &amp; interest</td><td class="num" id="r-pi"></td></tr>
+<tr><td>Property tax</td><td class="num" id="r-tax"></td></tr>
+<tr><td>Home insurance</td><td class="num" id="r-ins"></td></tr>
+<tr><td>PMI (down &lt; 20%)</td><td class="num" id="r-pmi"></td></tr>
+</table>
+<table>
+<tr><th>Loan totals</th><th class="num">Amount</th></tr>
+<tr><td>Down payment</td><td class="num" id="r-down"></td></tr>
+<tr><td>Loan amount</td><td class="num" id="r-principal"></td></tr>
+<tr><td>Total interest over life</td><td class="num" id="r-interest"></td></tr>
+<tr><td>All-in cost (loan+tax+ins+PMI)</td><td class="num" id="r-cost"></td></tr>
+</table>
+<h3 style="margin-top:16px">Balance by year</h3>
+<table><tr><th>Year</th><th class="num">Remaining balance</th></tr><tbody id="r-sched"></tbody></table>
+</div>
+</div>
+
+<div class="card content">
+<h2>Buying a home in Virginia</h2>
+<p>The average effective property tax rate in Virginia is about <strong>0.87%</strong> of home value per year.
+On a $400,000 home with 20% down at 6.5% for 30 years, that's roughly <strong>$2,023/month</strong> for principal and interest,
+plus <strong>$290/month</strong> in property taxes.</p>
+<h2>Tips for Virginia homebuyers</h2>
+<ul>
+<li>Put 20% down to avoid PMI — it typically costs 0.3%–1% of the loan per year</li>
+<li>A 15-year term raises the monthly payment but can save six figures of interest</li>
+<li>Property taxes vary by county and city — adjust the rate above for your area</li>
+<li>One extra payment a year can cut years off your loan — try the <a href="extra-payment-calculator">extra payment calculator</a></li>
+</ul>
+</div>
+
+<h2 class="section">Mortgage calculators for other states</h2>
+<div class="state-links"><a href="alabama-mortgage-calculator">AL</a><a href="alaska-mortgage-calculator">AK</a><a href="arizona-mortgage-calculator">AZ</a><a href="arkansas-mortgage-calculator">AR</a><a href="california-mortgage-calculator">CA</a><a href="colorado-mortgage-calculator">CO</a><a href="connecticut-mortgage-calculator">CT</a><a href="delaware-mortgage-calculator">DE</a><a href="district-of-columbia-mortgage-calculator">DC</a><a href="florida-mortgage-calculator">FL</a><a href="georgia-mortgage-calculator">GA</a><a href="hawaii-mortgage-calculator">HI</a><a href="idaho-mortgage-calculator">ID</a><a href="illinois-mortgage-calculator">IL</a><a href="indiana-mortgage-calculator">IN</a><a href="iowa-mortgage-calculator">IA</a><a href="kansas-mortgage-calculator">KS</a><a href="kentucky-mortgage-calculator">KY</a><a href="louisiana-mortgage-calculator">LA</a><a href="maine-mortgage-calculator">ME</a><a href="maryland-mortgage-calculator">MD</a><a href="massachusetts-mortgage-calculator">MA</a><a href="michigan-mortgage-calculator">MI</a><a href="minnesota-mortgage-calculator">MN</a><a href="mississippi-mortgage-calculator">MS</a><a href="missouri-mortgage-calculator">MO</a><a href="montana-mortgage-calculator">MT</a><a href="nebraska-mortgage-calculator">NE</a><a href="nevada-mortgage-calculator">NV</a><a href="new-hampshire-mortgage-calculator">NH</a><a href="new-jersey-mortgage-calculator">NJ</a><a href="new-mexico-mortgage-calculator">NM</a><a href="new-york-mortgage-calculator">NY</a><a href="north-carolina-mortgage-calculator">NC</a><a href="north-dakota-mortgage-calculator">ND</a><a href="ohio-mortgage-calculator">OH</a><a href="oklahoma-mortgage-calculator">OK</a><a href="oregon-mortgage-calculator">OR</a><a href="pennsylvania-mortgage-calculator">PA</a><a href="rhode-island-mortgage-calculator">RI</a><a href="south-carolina-mortgage-calculator">SC</a><a href="south-dakota-mortgage-calculator">SD</a><a href="tennessee-mortgage-calculator">TN</a><a href="texas-mortgage-calculator">TX</a><a href="utah-mortgage-calculator">UT</a><a href="vermont-mortgage-calculator">VT</a><a href="washington-mortgage-calculator">WA</a><a href="west-virginia-mortgage-calculator">WV</a><a href="wisconsin-mortgage-calculator">WI</a><a href="wyoming-mortgage-calculator">WY</a></div>
+
+<script>window.STATE = {"slug": "virginia", "name": "Virginia", "abbr": "VA", "ptax": 0.87};</script>
+<script src="assets/loan.js"></script>
+<script src="assets/mortgage-page.js"></script>
+
+</main>
+<footer><div class="wrap">
+<p>LoanNest — free US loan &amp; mortgage calculators. Estimates for planning only; not financial advice.
+Property tax rates are approximate statewide averages.</p>
+<p>Sister site: <a href="https://paychecknest.pages.dev/">PaycheckNest — take-home pay calculators</a></p>
+<p>&copy; 2026 LoanNest</p></div></footer>
+</body></html>

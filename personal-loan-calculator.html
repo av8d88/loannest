@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Loan Calculator 2026 — Monthly Payment & Interest</title>
+<meta name="description" content="Free personal loan calculator: monthly payment, total interest and total cost by amount, APR and term.">
+<link rel="canonical" href="https://loannest.pages.dev/personal-loan-calculator">
+<meta property="og:title" content="Personal Loan Calculator 2026 — Monthly Payment & Interest">
+<meta property="og:description" content="Free personal loan calculator: monthly payment, total interest and total cost by amount, APR and term.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="logo" href="./">Loan<span>Nest</span></a>
+<nav>
+<a href="mortgage-calculator">Mortgage</a>
+<a href="auto-loan-calculator">Auto</a>
+<a href="credit-card-payoff-calculator">Credit Card</a>
+<a href="compound-interest-calculator">Compound Interest</a>
+</nav></div></header>
+<main class="wrap">
+
+<div class="hero"><h1>Personal Loan Calculator</h1><p>See what a personal loan really costs.</p></div>
+<div class="card">
+<div class="row">
+<div><label for="amount">Loan amount ($)</label><input id="amount" type="number" value="15000" min="0" step="500"></div>
+<div><label for="rate">APR (%)</label><input id="rate" type="number" value="11" min="0" max="36" step="0.1"></div>
+</div>
+<div class="row">
+<div><label for="years">Term (years)</label><select id="years">
+<option value="3">3 years</option><option value="5">5 years</option><option value="2">2 years</option><option value="7">7 years</option></select></div>
+</div>
+<button class="btn" id="go">Calculate</button>
+<div class="results" id="results"></div>
+</div>
+<div class="card content">
+<h2>Personal loan basics</h2>
+<ul>
+<li>APRs range from ~7% (excellent credit) to 36% — check your rate before committing</li>
+<li>Watch for origination fees (1–8%), which raise the effective APR</li>
+<li>Consolidating 25% credit card debt into an 11% personal loan can save thousands</li>
+</ul></div>
+<script src="assets/loan.js"></script>
+<script>
+document.getElementById("go").addEventListener("click", function(){
+  var p=+document.getElementById("amount").value||0, rate=+document.getElementById("rate").value||0,
+      y=+document.getElementById("years").value||3;
+  var r=LN.loan({principal:p, rate:rate, years:y});
+  document.getElementById("results").innerHTML="<p style='margin-top:8px'>Monthly payment</p><div class='big'>"+LN.money(r.pmt)+"</div>"+
+  "<table><tr><th>Item</th><th class='num'>Amount</th></tr>"+
+  "<tr><td>Total interest</td><td class='num'>"+LN.money0(r.totalInterest)+"</td></tr>"+
+  "<tr><td>Total repaid</td><td class='num'>"+LN.money0(r.total)+"</td></tr></table>";
+  document.getElementById("results").classList.add("show");
+});</script>
+
+</main>
+<footer><div class="wrap">
+<p>LoanNest — free US loan &amp; mortgage calculators. Estimates for planning only; not financial advice.
+Property tax rates are approximate statewide averages.</p>
+<p>Sister site: <a href="https://paychecknest.pages.dev/">PaycheckNest — take-home pay calculators</a></p>
+<p>&copy; 2026 LoanNest</p></div></footer>
+</body></html>

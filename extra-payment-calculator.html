@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extra Payment Calculator 2026 — Mortgage Payoff Accelerator</title>
+<meta name="description" content="Free extra payment calculator: see how much interest you save and how many years you cut by adding extra to your monthly loan payment.">
+<link rel="canonical" href="https://loannest.pages.dev/extra-payment-calculator">
+<meta property="og:title" content="Extra Payment Calculator 2026 — Mortgage Payoff Accelerator">
+<meta property="og:description" content="Free extra payment calculator: see how much interest you save and how many years you cut by adding extra to your monthly loan payment.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="logo" href="./">Loan<span>Nest</span></a>
+<nav>
+<a href="mortgage-calculator">Mortgage</a>
+<a href="auto-loan-calculator">Auto</a>
+<a href="credit-card-payoff-calculator">Credit Card</a>
+<a href="compound-interest-calculator">Compound Interest</a>
+</nav></div></header>
+<main class="wrap">
+
+<div class="hero"><h1>Extra Payment Calculator</h1><p>How much would an extra $100/month save you?</p></div>
+<div class="card">
+<div class="row">
+<div><label for="principal">Loan balance ($)</label><input id="principal" type="number" value="320000" min="0" step="1000"></div>
+<div><label for="rate">Interest rate (%)</label><input id="rate" type="number" value="6.5" min="0" max="20" step="0.05"></div>
+</div>
+<div class="row">
+<div><label for="years">Remaining term (years)</label><input id="years" type="number" value="30" min="1" max="40" step="1"></div>
+<div><label for="extra">Extra monthly payment ($)</label><input id="extra" type="number" value="200" min="0" step="25"></div>
+</div>
+<button class="btn" id="go">Calculate Savings</button>
+<div class="results" id="results"></div>
+</div>
+<div class="card content">
+<h2>Small extras, huge savings</h2>
+<p>On a $320,000 loan at 6.5% for 30 years, just <strong>$200 extra a month</strong> saves roughly <strong>$105,000 in interest</strong> and pays the loan off about 6&ndash;7 years early. Extra payments go straight to principal, which is why they're so powerful in the early years.</p>
+<ul>
+<li>One extra payment per year ≈ 4–5 years off a 30-year mortgage</li>
+<li>Tell your servicer to apply extras to <strong>principal only</strong></li>
+<li>Check your loan has no prepayment penalty (most US mortgages don't)</li>
+</ul></div>
+<script src="assets/loan.js"></script>
+<script>
+document.getElementById("go").addEventListener("click", function(){
+  var o={principal:+document.getElementById("principal").value||0,
+         rate:+document.getElementById("rate").value||0,
+         years:+document.getElementById("years").value||30,
+         extra:+document.getElementById("extra").value||0};
+  var r=LN.extraPay(o);
+  function fmt(m){ var y=Math.floor(m/12); return (y?y+"y ":"")+(m%12)+"m"; }
+  document.getElementById("results").innerHTML="<p style='margin-top:8px'>Interest saved</p><div class='big'>"+LN.money0(r.interestSaved)+"</div>"+
+  "<table><tr><th>Item</th><th class='num'>Value</th></tr>"+
+  "<tr><td>Standard payoff</td><td class='num'>"+fmt(r.baseMonths)+" ("+LN.money0(r.baseInterest)+" interest)</td></tr>"+
+  "<tr><td>With +"+LN.money0(o.extra)+"/mo</td><td class='num'>"+fmt(r.newMonths)+" ("+LN.money0(r.newInterest)+" interest)</td></tr>"+
+  "<tr><td>Time saved</td><td class='num'>"+fmt(r.monthsSaved)+"</td></tr></table>";
+  document.getElementById("results").classList.add("show");
+});</script>
+
+</main>
+<footer><div class="wrap">
+<p>LoanNest — free US loan &amp; mortgage calculators. Estimates for planning only; not financial advice.
+Property tax rates are approximate statewide averages.</p>
+<p>Sister site: <a href="https://paychecknest.pages.dev/">PaycheckNest — take-home pay calculators</a></p>
+<p>&copy; 2026 LoanNest</p></div></footer>
+</body></html>

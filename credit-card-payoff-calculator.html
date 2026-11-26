@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card Payoff Calculator 2026 — How Long to Pay Off</title>
+<meta name="description" content="Free credit card payoff calculator: see how long it takes to become debt-free and how much interest you'll pay at any monthly payment.">
+<link rel="canonical" href="https://loannest.pages.dev/credit-card-payoff-calculator">
+<meta property="og:title" content="Credit Card Payoff Calculator 2026 — How Long to Pay Off">
+<meta property="og:description" content="Free credit card payoff calculator: see how long it takes to become debt-free and how much interest you'll pay at any monthly payment.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="logo" href="./">Loan<span>Nest</span></a>
+<nav>
+<a href="mortgage-calculator">Mortgage</a>
+<a href="auto-loan-calculator">Auto</a>
+<a href="credit-card-payoff-calculator">Credit Card</a>
+<a href="compound-interest-calculator">Compound Interest</a>
+</nav></div></header>
+<main class="wrap">
+
+<div class="hero"><h1>Credit Card Payoff Calculator</h1><p>Find your debt-free date.</p></div>
+<div class="card">
+<div class="row">
+<div><label for="balance">Credit card balance ($)</label><input id="balance" type="number" value="8000" min="0" step="100"></div>
+<div><label for="apr">APR (%)</label><input id="apr" type="number" value="24" min="0" max="36" step="0.1"></div>
+</div>
+<div class="row">
+<div><label for="pay">Monthly payment ($)</label><input id="pay" type="number" value="300" min="0" step="10"></div>
+</div>
+<button class="btn" id="go">Calculate Payoff</button>
+<div class="results" id="results"></div>
+</div>
+<div class="card content">
+<h2>Escape the minimum-payment trap</h2>
+<p>Paying only the minimum on an $8,000 balance at 24% APR keeps you in debt for <strong>decades</strong> and costs more in interest than the original balance. Fixed payments above the minimum change everything:</p>
+<ul>
+<li>Every extra $50/month typically cuts years off the payoff</li>
+<li>Consider a 0% balance-transfer card if your credit qualifies</li>
+<li>Avalanche method (highest APR first) saves the most interest</li>
+</ul></div>
+<script src="assets/loan.js"></script>
+<script>
+document.getElementById("go").addEventListener("click", function(){
+  var b=+document.getElementById("balance").value||0, apr=+document.getElementById("apr").value||0,
+      pay=+document.getElementById("pay").value||0;
+  var r=LN.ccPayoff(b, apr, pay), box=document.getElementById("results");
+  if(r.never){ box.innerHTML="<p style='margin-top:8px;color:#c0392b'><b>Payment too low.</b> At this payment you never pay off the balance — it doesn't even cover monthly interest.</p>"; }
+  else {
+    var years=Math.floor(r.months/12), mo=r.months%12;
+    box.innerHTML="<p style='margin-top:8px'>Debt-free in</p><div class='big'>"+r.months+" months</div>"+
+    "<p style='color:var(--muted)'>"+(years?years+" years ":"")+mo+" months</p>"+
+    "<table><tr><th>Item</th><th class='num'>Amount</th></tr>"+
+    "<tr><td>Total interest paid</td><td class='num'>"+LN.money0(r.totalInterest)+"</td></tr>"+
+    "<tr><td>Total paid</td><td class='num'>"+LN.money0(r.totalPaid)+"</td></tr></table>";
+  }
+  box.classList.add("show");
+});</script>
+
+</main>
+<footer><div class="wrap">
+<p>LoanNest — free US loan &amp; mortgage calculators. Estimates for planning only; not financial advice.
+Property tax rates are approximate statewide averages.</p>
+<p>Sister site: <a href="https://paychecknest.pages.dev/">PaycheckNest — take-home pay calculators</a></p>
+<p>&copy; 2026 LoanNest</p></div></footer>
+</body></html>

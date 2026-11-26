@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator 2026 — Investment Growth Projector</title>
+<meta name="description" content="Free compound interest calculator: project investment growth with monthly contributions and see year-by-year balances.">
+<link rel="canonical" href="https://loannest.pages.dev/compound-interest-calculator">
+<meta property="og:title" content="Compound Interest Calculator 2026 — Investment Growth Projector">
+<meta property="og:description" content="Free compound interest calculator: project investment growth with monthly contributions and see year-by-year balances.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="logo" href="./">Loan<span>Nest</span></a>
+<nav>
+<a href="mortgage-calculator">Mortgage</a>
+<a href="auto-loan-calculator">Auto</a>
+<a href="credit-card-payoff-calculator">Credit Card</a>
+<a href="compound-interest-calculator">Compound Interest</a>
+</nav></div></header>
+<main class="wrap">
+
+<div class="hero"><h1>Compound Interest Calculator</h1><p>Watch your money snowball.</p></div>
+<div class="card">
+<div class="row">
+<div><label for="principal">Starting amount ($)</label><input id="principal" type="number" value="10000" min="0" step="500"></div>
+<div><label for="monthly">Monthly contribution ($)</label><input id="monthly" type="number" value="500" min="0" step="50"></div>
+</div>
+<div class="row">
+<div><label for="rate">Annual return (%)</label><input id="rate" type="number" value="8" min="0" max="30" step="0.5"></div>
+<div><label for="years">Years</label><input id="years" type="number" value="20" min="1" max="50" step="1"></div>
+</div>
+<button class="btn" id="go">Project Growth</button>
+<div class="results" id="results"></div>
+</div>
+<div class="card content">
+<h2>The eighth wonder of the world</h2>
+<p>Compounding means your returns earn their own returns. At 8% a year, money roughly <strong>doubles every 9 years</strong> (Rule of 72: 72 ÷ rate). Starting early beats investing more later:</p>
+<ul>
+<li>$500/month from age 25 at 8% ≈ <strong>$1.75M</strong> by 65</li>
+<li>Waiting until 35 cuts that to about <strong>$745K</strong> — same monthly amount</li>
+</ul></div>
+<script src="assets/loan.js"></script>
+<script>
+document.getElementById("go").addEventListener("click", function(){
+  var o={principal:+document.getElementById("principal").value||0,
+         monthly:+document.getElementById("monthly").value||0,
+         rate:+document.getElementById("rate").value||0,
+         years:+document.getElementById("years").value||20};
+  var r=LN.compound(o), rows="";
+  r.rows.forEach(function(x){ rows+="<tr><td>"+x.year+"</td><td class='num'>"+LN.money0(x.value)+"</td></tr>"; });
+  document.getElementById("results").innerHTML="<p style='margin-top:8px'>Projected value after "+o.years+" years</p><div class='big'>"+LN.money0(r.final)+"</div>"+
+  "<p>You contribute "+LN.money0(r.contrib)+" &middot; growth adds <b>"+LN.money0(r.growth)+"</b></p>"+
+  "<table><tr><th>Year</th><th class='num'>Balance</th></tr>"+rows+"</table>";
+  document.getElementById("results").classList.add("show");
+});</script>
+
+</main>
+<footer><div class="wrap">
+<p>LoanNest — free US loan &amp; mortgage calculators. Estimates for planning only; not financial advice.
+Property tax rates are approximate statewide averages.</p>
+<p>Sister site: <a href="https://paychecknest.pages.dev/">PaycheckNest — take-home pay calculators</a></p>
+<p>&copy; 2026 LoanNest</p></div></footer>
+</body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Loan Calculator 2026 — Car Payment Estimator</title>
+<meta name="description" content="Free auto loan calculator: monthly car payment, total interest and cost for any price, down payment, APR and term.">
+<link rel="canonical" href="https://loannest.pages.dev/auto-loan-calculator">
+<meta property="og:title" content="Auto Loan Calculator 2026 — Car Payment Estimator">
+<meta property="og:description" content="Free auto loan calculator: monthly car payment, total interest and cost for any price, down payment, APR and term.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="logo" href="./">Loan<span>Nest</span></a>
+<nav>
+<a href="mortgage-calculator">Mortgage</a>
+<a href="auto-loan-calculator">Auto</a>
+<a href="credit-card-payoff-calculator">Credit Card</a>
+<a href="compound-interest-calculator">Compound Interest</a>
+</nav></div></header>
+<main class="wrap">
+
+<div class="hero"><h1>Auto Loan Calculator</h1><p>Estimate your monthly car payment in seconds.</p></div>
+<div class="card">
+<div class="row">
+<div><label for="price">Vehicle price ($)</label><input id="price" type="number" value="35000" min="0" step="500"></div>
+<div><label for="down">Down payment ($)</label><input id="down" type="number" value="5000" min="0" step="500"></div>
+</div>
+<div class="row">
+<div><label for="rate">APR (%)</label><input id="rate" type="number" value="7" min="0" max="30" step="0.1"></div>
+<div><label for="months">Term (months)</label><select id="months">
+<option value="60">60 months</option><option value="48">48 months</option><option value="72">72 months</option><option value="36">36 months</option><option value="84">84 months</option></select></div>
+</div>
+<button class="btn" id="go">Calculate</button>
+<div class="results" id="results"></div>
+</div>
+<div class="card content">
+<h2>Auto loan tips</h2>
+<ul>
+<li>Shorter terms cost less interest — a 48-month loan saves thousands vs 84 months</li>
+<li>Get pre-approved by a credit union before visiting the dealer</li>
+<li>Cars depreciate ~20% in year one; a solid down payment keeps you out of negative equity</li>
+</ul></div>
+<script src="assets/loan.js"></script>
+<script>
+document.getElementById("go").addEventListener("click", function(){
+  var p=(+document.getElementById("price").value||0)-(+document.getElementById("down").value||0),
+      rate=+document.getElementById("rate").value||0, months=+document.getElementById("months").value||60;
+  var r=LN.loan({principal:Math.max(0,p), rate:rate, years:months/12});
+  document.getElementById("results").innerHTML="<p style='margin-top:8px'>Monthly payment</p><div class='big'>"+LN.money(r.pmt)+"</div>"+
+  "<table><tr><th>Item</th><th class='num'>Amount</th></tr>"+
+  "<tr><td>Loan amount</td><td class='num'>"+LN.money0(Math.max(0,p))+"</td></tr>"+
+  "<tr><td>Total interest</td><td class='num'>"+LN.money0(r.totalInterest)+"</td></tr>"+
+  "<tr><td>Total of "+r.months+" payments</td><td class='num'>"+LN.money0(r.total)+"</td></tr></table>";
+  document.getElementById("results").classList.add("show");
+});</script>
+
+</main>
+<footer><div class="wrap">
+<p>LoanNest — free US loan &amp; mortgage calculators. Estimates for planning only; not financial advice.
+Property tax rates are approximate statewide averages.</p>
+<p>Sister site: <a href="https://paychecknest.pages.dev/">PaycheckNest — take-home pay calculators</a></p>
+<p>&copy; 2026 LoanNest</p></div></footer>
+</body></html>
